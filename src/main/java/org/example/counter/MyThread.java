@@ -16,7 +16,7 @@ public class MyThread extends Thread {
 
         System.out.println("Thread " + threadNumber + " is running");
 
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 5; i++) {
             counter.increment();
             try {
                 Thread.sleep(100);

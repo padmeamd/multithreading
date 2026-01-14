@@ -1,16 +1,21 @@
 package org.example.counter;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class SimpleCounter {
-    private int counter;
+    private final AtomicInteger counter;
+    private final Object object = new Object();
 
     public SimpleCounter() {
-        this.counter = 0;
+        this.counter = new AtomicInteger();
     }
 
     public void increment() {
-        counter++;
+        synchronized (object) { counter.incrementAndGet();
+        }
+
     }
-    public int getCounter() {
+    public AtomicInteger getCounter() {
         return counter;
     }
 }
